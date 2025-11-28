@@ -1,31 +1,49 @@
 body {
     font-family: 'Arial', sans-serif;
-    background-color: #f8f9fa;
-}
-
-#about, #education, #skills, #experience, #message-form {
     background-color: #ffffff;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
-    transition: transform 0.3s ease-in-out;
 }
 
-#about:hover, #education:hover, #skills:hover, #experience:hover, #message-form:hover {
-    transform: translateY(-3px);
+.container {
+    max-width: 900px;
 }
 
-.rounded-circle {
-    border: 3px solid #007bff;
+
+.profile-photo {
+    width: 150px;
+    height: 150px;
     object-fit: cover;
+    border: 1px solid #ddd;
+}
+
+.section-title {
+    color: #333;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 5px;
 }
 
 
-@media (max-width: 768px) {
-    .navbar-nav {
-        text-align: center;
-    }
+.section-divider {
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+}
 
-    .container {
-        padding-left: 10px;
-        padding-right: 10px;
-    }
+.resume-section {
+    margin-top: 40px;
+    margin-bottom: 40px;
+}
+
+
+.card-title {
+    color: #007bff;
+}
+
+
+.tech-badge, .skill-badge {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    font-weight: normal;
+    border-radius: 5px;
 }

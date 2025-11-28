@@ -1,60 +1,65 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h1 class="mb-4">{{ page_title }}</h1>
+    <div class="text-center py-4">
+        <img src="{{ url_for('static', filename='images/my_photo.jpg') }}"
+             alt="Моє фото"
+             class="img-fluid rounded-circle profile-photo shadow mb-3">
+        <h1>Олександр Кобзей</h1>
+        <p class="text-muted">Студент ІПЗ-31</p>
+    </div>
 
-    <section id="about" class="mb-5 p-4 border rounded">
-        <h2>Про Себе</h2>
-        <div class="row">
-            <div class="col-md-8">
-                <p>Короткий опис мого життя та цілей.</p>
-                <p>Я студент, який прагне стати та який бажає бути щасливим.</p>
-            </div>
-            <div class="col-md-4 text-center">
-                <img src="{{ url_for('static', filename='images/my_photo.jpg') }}"
-                     alt="Моє фото"
-                     class="img-fluid rounded-circle shadow-sm"
-                     style="max-width: 150px;">
-            </div>
+    <section id="about" class="resume-section">
+        <h2 class="section-title">Про себе</h2>
+        <div class="section-divider"></div>
+        <p>Навчаюсь у Карпатському національному університеті на третьому курсі, виконую лабораторну роботу з предмету вебпрограмування мовою Python.</p>
+    </section>
+
+    <section id="experience" class="resume-section">
+        <h2 class="section-title">Досвід роботи / Проекти</h2>
+        <div class="section-divider"></div>
+        <div class="card mb-3 p-3 bg-light border-0">
+            <h5 class="card-title">Власне портфоліо</h5>
+            <p class="text-muted small">HTML, CSS, JS | 2022</p>
+            <ul>
+                <li>Створив повнофункціональний веб-сайт портфоліо, використовуючи HTML, CSS, JS.</li>
+                <li>Створив повнофункціональний веб-сайт портфоліо, використовуючи HTML, CSS, JS.</li>
+            </ul>
         </div>
     </section>
 
-    <section id="education" class="mb-5 p-4 border rounded">
-        <h2>Освіта</h2>
-        <p>Навчальний заклад, спеціальність, роки навчання.</p>
-        <ul>
-            <li><strong>Прикарпатський національний університет </strong> — 01.09.2023 --- до тепер.</li>
-        </ul>
-    </section>
-
-    <section id="skills" class="mb-5 p-4 border rounded">
-        <h2>Навички та Технології</h2>
-        <div class="row">
-            <div class="col-md-6">
-                <h3>Навички</h3>
-                <ul>
-                    <li>Проблемно-орієнтоване мислення</li>
-                    <li>Командна робота</li>
-                </ul>
-            </div>
-            <div class="col-md-6">
-                <h3>Технології</h3>
-                <ul>
-                    <li>HTML5, CSS3, JavaScript</li>
-                    <li>Bootstrap, Git</li>
-                </ul>
-            </div>
+    <section id="tech" class="resume-section">
+        <h2 class="section-title">Технології</h2>
+        <div class="section-divider"></div>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-primary tech-badge">Python</span>
+            <span class="badge bg-primary tech-badge">Flask</span>
+            <span class="badge bg-primary tech-badge">Jinja2</span>
+            <span class="badge bg-primary tech-badge">HTML5</span>
+            <span class="badge bg-primary tech-badge">CSS3</span>
+            <span class="badge bg-primary tech-badge">Bootstrap</span>
+            <span class="badge bg-primary tech-badge">Git</span>
         </div>
     </section>
 
-    <section id="experience" class="mb-5 p-4 border rounded">
-        <h2>Досвід Роботи (Проекти)</h2>
-        <p>Опис ключових проектів або досвіду, який демонструє навички.</p>
-        <div class="card mb-3">
-            <div class="card-body">
-                <h5 class="card-title">Проект "Вебсайт Резюме" (2025)</h5>
-                <p class="card-text">Розробка вебсайту на Flask із використанням успадкування шаблонів Jinja2 та Bootstrap.</p>
-            </div>
+    <section id="skills" class="resume-section">
+        <h2 class="section-title">Навички</h2>
+        <div class="section-divider"></div>
+        <div class="d-flex flex-wrap gap-2">
+            <span class="badge bg-secondary skill-badge">Вирішення проблем</span>
+            <span class="badge bg-secondary skill-badge">Самоорганізація</span>
+            <span class="badge bg-secondary skill-badge">Швидке навчання</span>
+            <span class="badge bg-secondary skill-badge">Командна робота</span>
+        </div>
+    </section>
+
+    <section id="education" class="resume-section">
+        <h2 class="section-title">Освіта</h2>
+        <div class="section-divider"></div>
+        <div class="mb-3">
+            <h5 class="mb-0">Ліцей №1</h5>
+            <p class="mb-0">Повна середня освіта</p>
+            <p class="text-muted small">05.06.2023</p>
         </div>
     </section>
 {% endblock %}
