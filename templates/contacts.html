@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1 class="mb-4">{{ page_title }}</h1>
+
+    <section id="contact-info" class="mb-5">
+        <h2>Мої Контакти</h2>
+        <p>Email: example@email.com</p>
+        <p>Телефон: +380 XX XXX XX XX</p>
+    </section>
+
+    <section id="message-form" class="p-4 border rounded bg-light">
+        <h3>Надіслати Повідомлення</h3>
+        <form action="#" method="POST">
+            <div class="mb-3">
+                <label for="name" class="form-label">Ваше Ім'я</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email для відповіді</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Повідомлення</label>
+                <textarea class="form-control" id="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Надіслати (Заглушка)</button>
+        </form>
+    </section>
+{% endblock %}
