@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <section id="contact-info" class="resume-section">
+        <h2 class="section-title">Контактна Інформація</h2>
+        <div class="section-divider"></div>
+        <p>Email: oleksandr.kobzei.23@pnu.edu.ua</p>
+        <p>Телефон: +380 99 639 29 25</p>
+        <p>LinkedIn: not registered, yet</p>
+    </section>
+
+    <section id="message-form" class="resume-section mt-5">
+        <h2 class="section-title">Зв'яжіться зі мною</h2>
+        <div class="section-divider"></div>
+        <p class="lead">Надішліть мені повідомлення, і я обов'язково відповім.</p>
+
+        <h3>Форма зворотного зв'язку</h3>
+        <form action="#" method="POST" class="p-4 border rounded">
+            <div class="mb-3">
+                <label for="name" class="form-label">Ваше Ім'я</label>
+                <input type="text" class="form-control" id="name" placeholder="Ваше Ім'я" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Ваш Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Ваш Email" required>
+            </div>
+            <div class="mb-3">
+                <label for="message" class="form-label">Повідомлення</label>
+                <textarea class="form-control" id="message" rows="5" placeholder="Повідомлення" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Відправити Повідомлення</button>
+        </form>
+    </section>
+{% endblock %}
