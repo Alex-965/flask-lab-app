@@ -1,0 +1,52 @@
+<!-- Розміщення: app/templates/includes/header.html -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <!-- Постійне посилання на головну сторінку -->
+        <a class="navbar-brand" href="{{ url_for('main.resume') }}">Мій Веб-Резюме</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <!-- ПОСТІЙНІ ПОСИЛАННЯ -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.resume') }}">Резюме</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('main.contacts') }}">Контакти</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('products.list_products') }}">Продукція</a>
+                </li>
+                <!-- ПОСИЛАННЯ ДЛЯ ЛР6 (ПОСТИ) -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('posts.list_posts') }}">
+                        <i class="fas fa-file-alt"></i> Пости (CRUD)
+                    </a>
+                </li>
+            </ul>
+
+            <ul class="navbar-nav">
+                <!-- УМОВНІ ПОСИЛАННЯ (ВХІД / ПРОФІЛЬ) -->
+                {% if session.get('username') %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.profile') }}">
+                            <i class="fas fa-user-circle"></i> Профіль
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.logout') }}">
+                            <i class="fas fa-sign-out-alt"></i> Вийти
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('users.login') }}">
+                            <i class="fas fa-sign-in-alt"></i> Вхід
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

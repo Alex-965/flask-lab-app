@@ -1,0 +1,57 @@
+<!-- Розміщення: app/posts/templates/posts/all_posts.html -->
+
+{% extends 'base.html' %}
+{% block title %}Articles{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1 class="articles-title">{{ page_title }}</h1>
+
+    <!-- Кнопка для додавання поста -->
+    <form action="{{ url_for('posts.create_post') }}" class="mb-4">
+        <button type="submit" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus-circle"></i> Add New Post
+        </button>
+    </form>
+
+    <!-- Відображення списку постів у вигляді карток -->
+    <div class="row">
+        {% for post in posts %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 post-card shadow-sm">
+                <!-- Підключення статичного зображення -->
+                <img src="{{ url_for('posts.static', filename='img/default.png') }}"
+                     class="card-img-top post-image" alt="Post Image Placeholder" height="150px">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text text-muted small">
+                        <i class="fas fa-user"></i> Author: {{ post.author }} |
+                        <i class="fas fa-tag"></i> Category: {{ post.category | capitalize }}
+                    </p>
+
+                    <!-- Обрізка контенту -->
+                    <p class="card-text">{{ post.content | truncate(80, True) }}</p>
+
+                    <a href="{{ url_for('posts.detail_post', id=post.id) }}" class="btn btn-sm btn-outline-info">
+                        View Post
+                    </a>
+                </div>
+                <div class="card-footer text-muted small">
+                    <i class="fas fa-clock"></i> {{ post.posted.strftime('%Y-%m-%d %H:%M') }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-info">No posts found yet. Be the first to create one!</div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block css %}
+<!-- Підключення стилів конкретного блюпринта -->
+<link rel="stylesheet" href="{{ url_for('posts.static', filename='css/posts.css') }}">
+{% endblock %}

@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+    <div class="alert alert-primary p-3 d-flex justify-content-between align-items-center">
+        <div>
+            <h2>Ласкаво просимо до сторінки <i class="fas fa-users"></i> {{ username }}!</h2>
+            <p class="mb-0">Тут ви можете отримати інформацію та вийти з системи.</p>
+        </div>
+
+        <a href="{{ url_for('users.logout') }}" class="btn btn-danger">Вийти</a>
+    </div>
+
+    <h3 class="mt-5">Налаштування Теми (Кольорова Схема)</h3>
+    <hr>
+    <div class="card p-3 shadow-sm mb-5">
+        <p>Поточна схема: <strong>{{ current_theme | capitalize }}</strong></p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('users.set_theme', theme_name='light') }}"
+               class="btn btn-outline-secondary {% if current_theme == 'light' %}active{% endif %}">
+               <i class="fas fa-sun"></i> Світла Тема
+            </a>
+            <a href="{{ url_for('users.set_theme', theme_name='dark') }}"
+               class="btn btn-outline-dark {% if current_theme == 'dark' %}active{% endif %}">
+               <i class="fas fa-moon"></i> Темна Тема
+            </a>
+        </div>
+    </div>
+
+    <h3 class="mt-5">Управління Кукі</h3>
+    <hr>
+
+    <div class="row">
+
+        <div class="col-md-12 mb-4">
+            <div class="card shadow-sm p-3 border-success border-2">
+                <h5 class="text-success">Додати кукі:</h5>
+                <form method="POST" action="{{ url_for('users.set_cookie') }}">
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">
+                            <label for="cookie_key" class="form-label">Ключ кукі</label>
+                            <input type="text" class="form-control" id="cookie_key" name="cookie_key" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="cookie_value" class="form-label">Значення кукі</label>
+                            <input type="text" class="form-control" id="cookie_value" name="cookie_value" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="expiry_seconds" class="form-label">Термін дії (сек)</label>
+                            <input type="number" class="form-control" id="expiry_seconds" name="expiry_seconds" value="3600">
+                        </div>
+                        <div class="col-md-2">
+                            <button type="submit" class="btn btn-success w-100">Додати кукі</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3 border-warning border-2">
+                <h5 class="text-warning">Видалити кукі за ключем:</h5>
+                <form method="POST" action="{{ url_for('users.delete_cookie_by_key') }}">
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Ключ кукі для видалення" name="delete_key" required>
+                        <button class="btn btn-warning" type="submit">Видалити</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm p-3 border-danger border-2 h-100">
+                <h5 class="text-danger">Видалити всі кукі:</h5>
+                <form method="POST" action="{{ url_for('users.delete_all_cookies') }}">
+                    <button type="submit" class="btn btn-danger">Видалити всі кукі</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="mt-4">Список всіх кукі:</h3>
+    {% if current_cookies %}
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ключ</th>
+                    <th>Значення</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for key, value in current_cookies.items() %}
+                <tr>
+                    <td><code>{{ key }}</code></td>
+                    <td style="word-break: break-all; font-size: 0.85em;">{{ value }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="text-muted">Кукі не знайдено.</p>
+    {% endif %}
+
+{% endblock %}

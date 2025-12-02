@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Привітання{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <nav class="p-3 bg-light rounded sidebar">
+            <h3>Меню Користувачів</h3>
+            <ul class="list-unstyled">
+                <li>
+                    <a href="{{ url_for('users.greetings', name='John', age=30) }}">Привітати John (30)</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('users.admin') }}">Сторінка Admin (Redirect)</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <div class="col-md-9">
+        <h2>Hello, {{ name }}! </h2>
+        <div class="card p-4">
+            {% if age is not none %}
+                <p class="lead">Вам **{{ age }}** років.</p>
+            {% else %}
+                <p class="lead">Ваш вік не вказано.</p>
+            {% endif %}
+
+            <p class="text-muted">Це приклад роботи Blueprint.</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

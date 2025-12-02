@@ -1,0 +1,17 @@
+<!-- Розміщення: app/templates/404.html -->
+
+{% extends 'base.html' %}
+{% block title %}404 Not Found{% endblock %}
+
+{% block content %}
+<div class="container text-center mt-5 py-5">
+    <h1 class="display-1 text-danger">404</h1>
+    <h2 class="display-4">Oops! Page Not Found</h2>
+    <p class="lead">Вибачте, сторінку, яку ви шукаєте, не існує.</p>
+
+    <!-- Повернення на головну сторінку -->
+    <a href="{{ url_for('main.resume') }}" class="btn btn-primary btn-lg mt-3">
+        <i class="fas fa-home"></i> Повернутися на головну
+    </a>
+</div>
+{% endblock %}

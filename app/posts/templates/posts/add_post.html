@@ -1,0 +1,31 @@
+<!-- Розміщення: app/templates/posts/add_post.html -->
+
+{% extends 'base.html' %}
+{% import 'macros/form_macros.html' as forms %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-md-10">
+        <h1 class="mb-4">{{ page_title }}</h1>
+
+        <!-- Форма для створення/редагування поста -->
+        <form method="POST" action="" novalidate>
+            {{ form.hidden_tag() }}
+
+            {{ forms.render_field(form.title) }}
+            {{ forms.render_field(form.content) }}
+            {{ forms.render_checkbox(form.is_active, label='Active Post') }}
+            {{ forms.render_field(form.publish_date) }}
+            {{ forms.render_field(form.category) }}
+
+            <!-- Кнопка Submit -->
+            {{ form.submit(class="btn btn-primary btn-lg") }}
+
+            <!-- Кнопка "Return to Posts" -->
+            <a href="{{ url_for('posts.list_posts') }}" class="btn btn-secondary btn-lg">Return to Posts</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

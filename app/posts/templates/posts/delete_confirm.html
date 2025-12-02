@@ -1,0 +1,25 @@
+<!-- Розміщення: app/posts/templates/posts/delete_confirm.html -->
+
+{% extends "base.html" %}
+
+{% block title %}Confirm Deletion{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card p-4 shadow-lg border-danger">
+        <h2 class="text-danger">Confirmation Required</h2>
+        <hr>
+        <p class="lead">Ви дійсно хочете видалити пост <strong>"{{ post.title }}"</strong>?</p>
+        <p class="text-muted">Ця дія незворотна.</p>
+
+        <form method="POST">
+            <button type="submit" class="btn btn-danger btn-lg">
+                <i class="fas fa-trash-alt"></i> Yes, Delete
+            </button>
+            <a href="{{ url_for('posts.detail_post', id=post.id) }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-times"></i> Cancel
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
