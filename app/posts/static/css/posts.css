@@ -1,15 +1,12 @@
-/* Розміщення: app/posts/static/css/posts.css */
-
 .articles-title {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #007bff; /* Primary color */
+    color: #007bff;
     margin-bottom: 20px;
     border-bottom: 3px solid #007bff;
     padding-bottom: 10px;
 }
 
-/* Стилі для карток зі списку постів */
 .post-card {
     transition: transform 0.2s ease-in-out;
     border-radius: 8px;
@@ -26,14 +23,10 @@
     color: #333;
 }
 
-/* Стилі для форми створення/редагування */
 .form-control {
     border-radius: 5px;
 }
 
-/* ------------------------------------------- */
-/* ТЕМНА ТЕМА (DARK THEME) ОПТИМІЗАЦІЯ */
-/* ------------------------------------------- */
 
 html.theme-dark .articles-title {
     color: #f1f1f1;

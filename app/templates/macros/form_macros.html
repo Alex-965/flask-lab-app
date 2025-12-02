@@ -1,12 +1,8 @@
-<!-- Розміщення: app/templates/macros/form_macros.html -->
-
 {% macro render_field(field) %}
 <div class="mb-3">
 
-    <!-- Мітка (Label) поля -->
     {{ field.label(class="form-label") }}
 
-    <!-- Саме поле. -->
     {% if field.type == 'SubmitField' %}
         {{ field(class="btn btn-primary btn-lg", **kwargs) }}
     {% elif field.type == 'TextAreaField' %}
@@ -17,7 +13,6 @@
         {{ field(class="form-control", **kwargs) }}
     {% endif %}
 
-    <!-- Відображення помилок, якщо вони є -->
     {% if field.errors %}
         <ul class="list-unstyled mt-1">
         {% for error in field.errors %}

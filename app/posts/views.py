@@ -1,5 +1,3 @@
-# Розміщення: app/posts/views.py
-
 from flask import render_template, redirect, url_for, flash, session, request, abort
 from app import db
 from app.posts.models import Post
@@ -9,9 +7,6 @@ from sqlalchemy import select, desc
 from datetime import datetime
 
 
-# --------------------------------------------------------------------------
-# US01: Створення нового поста (/post/create)
-# --------------------------------------------------------------------------
 @posts_bp.route('/create', methods=['GET', 'POST'])
 def create_post():
     form = PostForm()
@@ -39,7 +34,6 @@ def create_post():
         flash("Enter the correct data in the form!", "danger")
 
     theme = session.get('theme', 'light')
-    # ВИПРАВЛЕНО ШЛЯХ
     return render_template(
         'add_post.html',
         page_title='Create a New Post',
@@ -48,16 +42,12 @@ def create_post():
     )
 
 
-# --------------------------------------------------------------------------
-# US02: Список усіх постів (/post)
-# --------------------------------------------------------------------------
 @posts_bp.route('/')
 def list_posts():
     stmt = select(Post).filter(Post.is_active == True).order_by(desc(Post.posted))
     posts = db.session.scalars(stmt).all()
 
     theme = session.get('theme', 'light')
-    # ВИПРАВЛЕНО ШЛЯХ
     return render_template(
         'all_posts.html',
         page_title='Articles',
@@ -66,15 +56,11 @@ def list_posts():
     )
 
 
-# --------------------------------------------------------------------------
-# US03: Перегляд конкретного поста (/post/<id>)
-# --------------------------------------------------------------------------
 @posts_bp.route('/<int:id>')
 def detail_post(id):
     post = db.get_or_404(Post, id, description=f"Post with ID {id} not found")
 
     theme = session.get('theme', 'light')
-    # ВИПРАВЛЕНО ШЛЯХ
     return render_template(
         'detail_post.html',
         page_title=post.title,
@@ -82,10 +68,6 @@ def detail_post(id):
         current_theme=theme
     )
 
-
-# --------------------------------------------------------------------------
-# US04: Редагування поста (/post/<id>/update)
-# --------------------------------------------------------------------------
 @posts_bp.route("/<int:id>/update", methods=["GET", "POST"])
 def edit_post(id):
     post = db.get_or_404(Post, id)
@@ -106,7 +88,6 @@ def edit_post(id):
         return redirect(url_for("posts.detail_post", id=post.id))
 
     theme = session.get('theme', 'light')
-    # ВИПРАВЛЕНО ШЛЯХ
     return render_template(
         "add_post.html",
         page_title="Edit Post",
@@ -116,10 +97,6 @@ def edit_post(id):
         post_id=post.id
     )
 
-
-# --------------------------------------------------------------------------
-# US05: Видалення поста (/post/<id>/delete)
-# --------------------------------------------------------------------------
 @posts_bp.route('/<int:id>/delete', methods=['GET', 'POST'])
 def delete_post(id):
     post = db.get_or_404(Post, id)
@@ -128,14 +105,11 @@ def delete_post(id):
         db.session.delete(post)
         db.session.commit()
 
-        # db.session.rollback() - ВИДАЛЕНО, оскільки це не потрібно для робочого коду
 
         flash(f"Post '{post.title}' successfully deleted.", 'danger')
 
-        # Перенаправлення на список постів
         return redirect(url_for('posts.list_posts'))
 
-    # GET-запит: відображення сторінки підтвердження
     theme = session.get('theme', 'light')
     return render_template(
         'delete_confirm.html',

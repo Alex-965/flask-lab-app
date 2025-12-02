@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, flash, redirect, url_for
 from app.forms import ContactForm
 import logging
 
-# Налаштування логування
+
 logging.basicConfig(filename='app/contact_messages.log', level=logging.INFO,
                     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 
