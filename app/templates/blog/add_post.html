@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати пост</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f9; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; background-color: white; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        h1 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; }
+        form div { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
+        input[type="text"], input[type="email"], input[type="datetime-local"], textarea, select {
+            width: 95%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;
+        }
+        select[multiple] {
+            height: 100px;
+            width: 95%;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .hint {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .flash { padding: 10px; margin-bottom: 15px; border-radius: 4px; }
+        .flash.success { background-color: #d4edda; color: #155724; border-color: #c3e6cb; }
+        .submit-btn { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .submit-btn:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Додати Новий Пост</h1>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('blog.add_post') }}">
+            {{ form.hidden_tag() }}
+
+            <div>
+                {{ form.title.label }}
+                {{ form.title() }}
+                {% for error in form.title.errors %}
+                    <span style="color: red;">[{{ error }}]</span>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.content.label }}
+                {{ form.content() }}
+            </div>
+
+            <div>
+                {{ form.publish_date.label }}
+                {{ form.publish_date() }}
+            </div>
+
+            <div>
+                {{ form.category.label }}
+                {{ form.category() }}
+            </div>
+
+            <div>
+                {{ form.author_id.label }}
+                {{ form.author_id() }}
+                {% for error in form.author_id.errors %}
+                    <span style="color: red;">[{{ error }}]</span>
+                {% endfor %}
+            </div>
+
+            <div>
+                {{ form.tags.label }}
+                {{ form.tags(size=4) }}
+
+                <p class="hint">Для вибору кількох тегів утримуйте клавішу Control (Ctrl) або Command (⌘).</p>
+
+                {% for error in form.tags.errors %}
+                    <span style="color: red;">[{{ error }}]</span>
+                {% endfor %}
+            </div>
+
+            <div>
+                <label>{{ form.is_active() }} {{ form.is_active.label }}</label>
+            </div>
+
+            <div>
+                <button type="submit" class="submit-btn">{{ form.submit.label.text }}</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

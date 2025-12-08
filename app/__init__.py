@@ -1,14 +1,9 @@
-# app/__init__.py (Розміщення: папка app/)
-
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 
-# --- ВИДАЛЕНО: import os та pathlib ---
-
-# --- Конфігурація: Обмеження імен для Alembic (Частина 3) ---
 convention = {
     "ix": 'ix_%(column_0_label)s',
     "uq": "uq_%(table_name)s_%(column_0_name)s",
@@ -30,21 +25,26 @@ migrate = Migrate()
 def create_app():
     app = Flask(__name__)
 
-    # --- НОВИЙ, ПРОСТИЙ ШЛЯХ ДО БД ---
-    # БД буде збережена у файлі 'data.sqlite' в корені проєкту (test venv)
+    app.config['SECRET_KEY'] = 'your_super_secret_and_complex_key_for_csrf'
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///data.sqlite'
-    # ---------------------------------
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
     migrate.init_app(app, db)
 
-    # ... (реєстрація блюпринта та імпорт моделей) ...
     from .products import products_bp
     app.register_blueprint(products_bp)
+
+    from .auth import auth_bp
+    app.register_blueprint(auth_bp)
+
+    from .blog import blog_bp
+    app.register_blueprint(blog_bp)
+
     from .products import models
+    from .auth import models as auth_models
+    from .blog import models as blog_models
 
     return app
-
 
 app = create_app()

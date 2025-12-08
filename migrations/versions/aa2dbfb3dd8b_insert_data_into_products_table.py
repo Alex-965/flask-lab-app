@@ -18,7 +18,6 @@ depends_on = None
 
 
 def upgrade():
-    # Описи таблиць для bulk insert
     categories_table = table('categories',
                              # ВИДАЛЕНО: column('id', sa.Integer)
                              column('name', sa.String)
@@ -30,21 +29,12 @@ def upgrade():
                            column('category_id', sa.Integer)
                            )
 
-    # --- Вставка категорій ---
-    # ТЕПЕР МИ НЕ ВКАЗУЄМО ID, БАЗА ПРИЗНАЧИТЬ ЇХ АВТОМАТИЧНО
     op.bulk_insert(categories_table, [
         {'name': 'Electronics'},
         {'name': 'Books'},
         {'name': 'Clothing'},
     ])
 
-    # --- Вставка продуктів ---
-    # !!! УВАГА !!! Вам потрібно знати ID, які призначить БД.
-    # Оскільки категорія "Laptops" вже має ID 1, нові категорії отримають ID 2, 3, 4.
-    # Якщо Laptops має ID 1, то:
-    # Electronics -> 2
-    # Books -> 3
-    # Clothing -> 4
 
     op.bulk_insert(products_table, [
         {'name': 'Laptop', 'price': 1200.0, 'active': True, 'category_id': 2},  # Electronics (ID 2)
@@ -55,14 +45,13 @@ def upgrade():
 
 
 def downgrade():
-    # --- Видалення даних ---
-    # Видаляємо продукти по назвах
+
     op.execute("""
         DELETE FROM products
         WHERE name IN ('Laptop', 'Smartphone', 'Novel', 'T-Shirt');
     """)
 
-    # Видаляємо категорії по назвах
+
     op.execute("""
         DELETE FROM categories
         WHERE name IN ('Electronics', 'Books', 'Clothing');

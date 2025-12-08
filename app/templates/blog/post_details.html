@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ post.title }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f9; }
+        .post-card { max-width: 700px; margin: 20px auto; padding: 30px; background-color: white; border-radius: 12px; box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; border-bottom: 2px solid #ccc; padding-bottom: 10px; margin-bottom: 20px; }
+        .metadata p { margin: 5px 0; font-size: 0.95em; color: #555; }
+        .metadata strong { color: #333; }
+        .content { margin-top: 25px; line-height: 1.6; border-left: 3px solid #007bff; padding-left: 15px; }
+
+        .tags-section { margin-top: 25px; padding-top: 15px; border-top: 1px dashed #eee; }
+        .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="post-card">
+        <h1>{{ post.title }}</h1>
+
+        <div class="metadata">
+            <p><strong>Post ID:</strong> {{ post.id }}</p>
+            <p><strong>Автор:</strong> {{ post.user.username }}</p>
+            <p><strong>Дата публікації:</strong> {{ post.created_at.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+            <p><strong>Категорія:</strong> Tech</p>
+        </div>
+
+        <div class="content">
+            <p>{{ post.content }}</p>
+        </div>
+
+        <div class="tags-section">
+            <p><strong>Теги:</strong></p>
+            <div class="tag-list">
+                {% if post.tags %}
+                    {% for tag in post.tags %}
+                        <span class="tag">{{ tag.name }}</span>
+                    {% endfor %}
+                {% else %}
+                    <p>Немає тегів.</p>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

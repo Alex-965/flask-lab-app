@@ -1,5 +1,3 @@
-# app/products/models.py
-
 from typing import Optional
 from datetime import datetime
 from .. import db
@@ -7,9 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy import Integer, String, Float, ForeignKey, Boolean, DateTime, func  # ДОДАНО: func
 
 
-# --- Модель Category залишається без змін ---
 class Category(db.Model):
-    # ... (код Category) ...
     __tablename__ = "categories"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     name: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
@@ -24,7 +20,6 @@ class Category(db.Model):
         return f"<Category {self.name}>"
 
 
-# --- Модель Product (Оновлена) ---
 
 class Product(db.Model):
     __tablename__ = 'products'
@@ -33,7 +28,6 @@ class Product(db.Model):
     price: Mapped[float] = mapped_column(Float, nullable=False)
     active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
 
-    # НОВЕ: server_default=func.now() для генерації часу на рівні БД
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         nullable=False,
