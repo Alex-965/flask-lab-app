@@ -1,0 +1,55 @@
+{% extends "crud/base.html" %}
+
+{% block title %}Список номерів{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Список готельних номерів</h1>
+
+    <div class="d-flex justify-content-between mb-3">
+        <form method="GET" action="{{ url_for('crud.list_rooms') }}" class="d-flex">
+            <input type="text" name="search" class="form-control me-2" placeholder="Пошук за номером або описом..." value="{{ search_query }}">
+            <button type="submit" class="btn btn-outline-secondary btn-custom">Пошук</button>
+        </form>
+
+        <div class="dropdown">
+            <button class="btn btn-outline-info dropdown-toggle btn-custom" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Сортувати за:
+                {% if sort_by == 'price' %}Ціна
+                {% elif sort_by == 'number' %}Номер
+                {% elif sort_by == 'created_at' %}Дата
+                {% else %} {{ sort_by | capitalize }} {% endif %}
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="{{ url_for('crud.list_rooms', sort='number', search=search_query) }}">Номеру</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('crud.list_rooms', sort='price', search=search_query) }}">Ціною</a></li>
+                <li><a class="dropdown-item" href="{{ url_for('crud.list_rooms', sort='created_at', search=search_query) }}">Датою створення</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for room in rooms %}
+        <div class="col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">{{ room.number }}</h5>
+                    <p class="card-text text-muted mb-1">Тип: <strong>{{ room.room_type.name }}</strong></p>
+                    <p class="card-text text-muted mb-1">Ціна: <strong>{{ "%.2f"|format(room.price) }} грн</strong></p>
+                    <p class="card-text text-muted mb-3">Місткість: {{ room.capacity }} ос.</p>
+
+                    <a href="{{ url_for('crud.room_details', room_id=room.id) }}" class="btn btn-outline-primary btn-sm btn-custom">Деталі</a>
+                </div>
+                <div class="card-footer text-end text-muted small">
+                    Створено: {{ room.created_at.strftime('%Y-%m-%d') }}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                Наразі немає жодного готельного номера. <a href="{{ url_for('crud.create_room') }}">Створити перший?</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

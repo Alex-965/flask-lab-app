@@ -1,0 +1,44 @@
+{% extends "crud/base.html" %}
+
+{% block title %}Деталі {{ room.number }}{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Номер: {{ room.number }}</h1>
+
+    <div class="card p-4 mb-4 shadow-sm">
+        <h5 class="text-primary border-bottom pb-2 mb-3">Основна інформація</h5>
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Тип:</strong> {{ room.room_type.name }}</p>
+                <p><strong>Ціна за ніч:</strong> {{ "%.2f"|format(room.price) }} грн</p>
+                <p><strong>Місткість:</strong> {{ room.capacity }} осіб</p>
+                <p><strong>Доступність:</strong>
+                    <span class="badge bg-{{ 'success' if room.is_available else 'danger' }}">
+                        {{ 'Доступний' if room.is_available else 'Зайнятий' }}
+                    </span>
+                </p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Створено:</strong> {{ room.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+                <p><strong>Власник (Автор):</strong> {{ room.creator.username }}</p>
+                <p><strong>Опис:</strong></p>
+                <p>{{ room.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="d-flex">
+        <a href="{{ url_for('crud.list_rooms') }}" class="btn btn-outline-secondary btn-custom me-2">Назад до списку</a>
+
+        {% if current_user.is_authenticated and current_user.id == room.user_id %}
+            <a href="{{ url_for('crud.edit_room', room_id=room.id) }}" class="btn btn-warning btn-custom me-2">Редагувати</a>
+
+            <form method="POST" action="{{ url_for('crud.delete_room', room_id=room.id) }}"
+                  onsubmit="return confirm('Ви впевнені, що хочете видалити цей номер?')">
+                <button type="submit" class="btn btn-danger btn-custom">Видалити</button>
+            </form>
+        {% elif current_user.is_authenticated %}
+            <button class="btn btn-secondary" disabled>Ви не власник цього запису</button>
+        {% endif %}
+    </div>
+{% endblock %}
